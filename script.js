@@ -164,16 +164,29 @@ function iniciarCarrossel(c, intervalo, atraso) {
     t;
 
   if (temVideo && muteBtn) {
-    muteBtn.addEventListener("click", () => {
+    muteBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
       mudo = !mudo;
+      const ativo = s[i].querySelector("video");
+
       c.querySelectorAll("video").forEach((v) => {
         v.muted = mudo;
+        v.defaultMuted = mudo;
+        if (mudo) {
+          v.setAttribute("muted", "");
+        } else {
+          v.removeAttribute("muted");
+          v.volume = 1;
+        }
       });
+
       muteBtn.textContent = mudo ? "🔇" : "🔊";
       muteBtn.setAttribute("aria-label", mudo ? "Ativar som" : "Desativar som");
       muteBtn.setAttribute("aria-pressed", String(!mudo));
-      const ativo = s[i].querySelector("video");
-      if (ativo && !mudo && ativo.paused) {
+
+      if (ativo && !mudo) {
+        ativo.pause();
         ativo.play().catch(() => {});
       }
     });
@@ -204,6 +217,13 @@ function iniciarCarrossel(c, intervalo, atraso) {
       const v = e.querySelector("video");
       if (v) {
         v.muted = mudo;
+        v.defaultMuted = mudo;
+        if (mudo) {
+          v.setAttribute("muted", "");
+        } else {
+          v.removeAttribute("muted");
+          v.volume = 1;
+        }
         if (ativo) {
           v.currentTime = 0;
           v.play().catch(() => {});
