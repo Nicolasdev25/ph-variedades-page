@@ -17,7 +17,7 @@
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=2" />
+    <link rel="stylesheet" href="style.css?v=4" />
   </head>
   <body>
     <!--
@@ -51,7 +51,6 @@
           /><span>PH Variedades</span></a
         >
         <button class="burger" id="burger" aria-label="Abrir menu">☰</button>
-        <!-- Menu de navegação (no celular abre pelo botão ☰) -->
         <nav class="menu" id="menu">
           <a href="#categorias">Produtos</a>
           <a class="only-natal" href="#natal">Natal</a>
@@ -68,10 +67,9 @@
       </div>
     </header>
 
-    <!-- Conteúdo principal da página -->
     <main id="topo">
       <!-- ============================================================
-     2 · TOPO / HERO (título, botões e carrossel de vídeos)
+     2 · TOPO / HERO (título, botões e vídeo em destaque)
      ============================================================ -->
       <section class="hero">
         <div class="wrap grid">
@@ -102,7 +100,6 @@
                 Natal inesquecível!</span
               >
             </p>
-            <!-- Texto menor do Natal (só aparece com o tema de Natal ativo) -->
             <p class="hero-small only-natal">
               Árvores natalinas, arranjos exclusivos e decorações que encantam.
               Escolha seus favoritos e faça seu pedido pelo WhatsApp.
@@ -116,7 +113,6 @@
               >
               <a class="btn btn-ghost" href="#categorias">Ver produtos</a>
             </div>
-            <!-- Números de destaque (painel verde-escuro com detalhes dourados) -->
             <div class="proof" role="list">
               <div class="proof-item" role="listitem">
                 <strong>20+</strong><span>Anos de tradição</span>
@@ -130,7 +126,7 @@
             </div>
           </div>
 
-          <!-- Carrossel de vídeos: inicia sozinho no mudo e troca quando o vídeo termina; arquivos em assets/ -->
+          <!-- Carrossel de vídeos: vídeo 2 oculto por enquanto -->
           <div class="hero-art reveal">
             <div
               class="carousel"
@@ -139,20 +135,31 @@
               aria-roledescription="carrossel"
               aria-label="Destaques da PH Variedades"
             >
-              <div class="media g-plant on">
+              <div
+                class="media g-plant on"
+                data-cap="🎄 O verdadeiro significado do Natal não está nos presentes, mas na presença de quem amamos.
+                Que o nascimento de Jesus renove nossa fé e nos lembre de que a família é um dos maiores presentes de Deus.
+                A todos os nossos clientes e amigos, desejamos um Natal repleto de amor, união e bênçãos.
+                Da nossa família para a sua, um Feliz e abençoado Natal! ❤️
+                Com carinho, Família PH Variedades.
+                #FelizNatal #Familia #Amor #NascimentoDeJesus #PHVariedades"
+              >
                 <video
                   class="photo hero-video"
                   src="assets/hero-1.mp4"
                   autoplay
                   muted
+                  loop
                   playsinline
                   preload="auto"
                 ></video>
-                <span class="cap"
-                  >Guirlandas e decorações exclusivas na PH Variedades.</span
-                >
               </div>
-              <div class="media g-plant">
+
+              <!-- Vídeo 2 oculto por enquanto (para reativar, remova este comentário e o atributo "loop" do vídeo 1)
+              <div
+                class="media g-plant"
+                data-cap="Presentes, flores e a magia do Natal num só lugar."
+              >
                 <video
                   class="photo hero-video"
                   src="assets/hero-2.mp4"
@@ -160,10 +167,9 @@
                   playsinline
                   preload="metadata"
                 ></video>
-                <span class="cap"
-                  >Presentes, flores e a magia do Natal num só lugar.</span
-                >
               </div>
+              -->
+
               <button
                 class="car-mute"
                 type="button"
@@ -176,12 +182,15 @@
               ><button class="car-btn next" aria-label="Próximo vídeo">›</button>
               <div class="car-dots"></div>
             </div>
+            <div class="hero-cap" id="heroCap">
+              Guirlandas e decorações exclusivas na PH Variedades.
+            </div>
           </div>
         </div>
       </section>
 
       <!-- ============================================================
-     3 · NATAL (aparece só quando o tema de Natal está ativo: veja THEME e NATAL_PERIODO no script.js)
+     3 · NATAL (só aparece com o tema de Natal ativo)
      ============================================================ -->
       <section class="kids natal-sec only-natal" id="natal">
         <div class="wrap grid">
@@ -367,14 +376,13 @@
                 <div class="media g-toy">
                   <img
                     class="photo"
-                    src="assets/brinquedo-velocipede.jpeg "
+                    src="assets/brinquedo-velocipede.jpeg"
                     style="object-position: 50% 25%"
                     alt="velocipede rosa"
                     loading="lazy"
                     onerror="this.remove()"
                   />
                 </div>
-
                 <button class="car-btn prev" aria-label="Foto anterior">
                   ‹</button
                 ><button class="car-btn next" aria-label="Próxima foto">
@@ -413,7 +421,6 @@
                 aria-roledescription="carrossel"
                 aria-label="Fotos de Decoração e arranjos de flores"
               >
-                <!-- Arranjos de flores -->
                 <div class="media g-flower on">
                   <span class="emo">💐</span
                   ><img
@@ -514,8 +521,6 @@
                     onerror="this.remove()"
                   />
                 </div>
-
-                <!-- Peças de decoração (mesmo carrossel das flores) -->
                 <div class="media g-flower">
                   <img
                     class="photo"
@@ -933,7 +938,6 @@
             São duas unidades em Maceió, preparadas para receber você com a
             tradição, o carinho e a qualidade que fazem parte da nossa história.
           </p>
-          <!-- Esquerda: abas e dados da loja · Direita: mapa (ou cartão "Abrir no Google Maps" se o mapa for bloqueado) -->
           <div class="loc-grid" style="text-align: left">
             <div class="loc-info reveal">
               <div class="loc-tabs" role="tablist">
@@ -1257,9 +1261,6 @@
       >💬</a
     >
 
-    <!-- ============================================================
-     SCRIPT (funções, tema de Natal, seletor de loja, mapa e carrossel)
-     ============================================================ -->
-    <script src="script.js?v=2" defer></script>
+    <script src="script.js?v=4" defer></script>
   </body>
 </html>

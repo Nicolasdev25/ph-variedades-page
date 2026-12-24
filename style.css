@@ -841,6 +841,20 @@ footer a {
   border-radius: var(--r);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
 }
+.hero-cap {
+  width: min(100%, 460px);
+  margin: 14px auto 0;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  backdrop-filter: blur(6px);
+}
 .carousel .media {
   position: absolute;
   inset: 0;
@@ -956,6 +970,10 @@ footer a {
     aspect-ratio: 1/1;
     width: 100%;
   }
+  .hero-cap {
+    width: 100%;
+    font-size: 0.92rem;
+  }
 }
 /* Carrossel dentro dos cards de produtos (mesmo componente do topo, em tamanho menor) */
 .card .carousel {
@@ -979,6 +997,10 @@ footer a {
   .card .carousel {
     aspect-ratio: 1/1;
   }
+  .carousel.single .car-btn,
+.carousel.single .car-dots {
+  display: none;
+}
 }
 /* ============================================================
    18 · BOLA DE NEVE E DICA (tema de Natal)
