@@ -825,7 +825,7 @@ footer a {
   border-radius: inherit;
 }
 /* ============================================================
-   17 · CARROSSEL DE FOTOS DO TOPO
+   17 · CARROSSEL DO TOPO (VÍDEOS)
    ============================================================ */
 .hero-art {
   display: block;
@@ -857,6 +857,34 @@ footer a {
   opacity: 1;
   pointer-events: auto;
   z-index: 1;
+}
+.hero-video {
+  display: block;
+  object-fit: cover;
+  background: #000;
+}
+.car-mute {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 4;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(11, 31, 71, 0.72);
+  color: #fff;
+  font-size: 1.15rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: 0.2s;
+}
+.car-mute:hover {
+  background: rgba(11, 31, 71, 0.92);
+  scale: 1.08;
 }
 .cap {
   position: absolute;

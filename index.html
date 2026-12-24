@@ -23,7 +23,7 @@
     <!--
   ESTRUTURA DA PÁGINA (na ordem em que aparece)
    1. Cabeçalho ............ logo, menu e botão de WhatsApp
-   2. Topo (hero) .......... título, botões e carrossel de fotos
+   2. Topo (hero) .......... título, botões e carrossel de vídeos
    3. Natal ................ só aparece com o tema de Natal ativo (THEME e NATAL_PERIODO no script.js)
    4. Faixa de benefícios .. faixa amarela com 3 vantagens
    5. Produtos ............. cards de Brinquedos, Decoração, Fé & Devoção e Natal
@@ -71,7 +71,7 @@
     <!-- Conteúdo principal da página -->
     <main id="topo">
       <!-- ============================================================
-     2 · TOPO / HERO (título, botões e carrossel de fotos)
+     2 · TOPO / HERO (título, botões e carrossel de vídeos)
      ============================================================ -->
       <section class="hero">
         <div class="wrap grid">
@@ -130,7 +130,7 @@
             </div>
           </div>
 
-          <!-- Carrossel de fotos: troca sozinho; fotos em assets/ -->
+          <!-- Carrossel de vídeos: inicia sozinho no mudo e troca quando o vídeo termina; arquivos em assets/ -->
           <div class="hero-art reveal">
             <div
               class="carousel"
@@ -140,74 +140,40 @@
               aria-label="Destaques da PH Variedades"
             >
               <div class="media g-plant on">
-                <img
-                  class="photo"
-                  src="assets/girlanda-nova-3.jpeg"
-                  style="object-position: 50% 50%"
-                  alt="Girlanda com estrela no meio"
-                  loading="lazy"
-                  onerror="this.remove()"
-                /><span class="cap"
-                  >Guirlandas exclusivas, feitas para transformar sua decoração
-                  com elegância, encanto e personalidade.</span
+                <video
+                  class="photo hero-video"
+                  src="assets/hero-1.mp4"
+                  autoplay
+                  muted
+                  playsinline
+                  preload="auto"
+                ></video>
+                <span class="cap"
+                  >Guirlandas e decorações exclusivas na PH Variedades.</span
                 >
               </div>
               <div class="media g-plant">
-                <img
-                  class="photo"
-                  src="assets/variedades-12.jpeg"
-                  style="
-                    object-position: 50% 0%;
-                    transform: scale(1);
-                    transform-origin: 50% 0%;
-                  "
-                  alt="Guirlanda de Natal com laço dourado e pinhas"
-                  loading="lazy"
-                  onerror="this.remove()"
-                /><span class="cap"
-                  >Estatuetas que encantam com elegância e sofisticação</span
+                <video
+                  class="photo hero-video"
+                  src="assets/hero-2.mp4"
+                  muted
+                  playsinline
+                  preload="metadata"
+                ></video>
+                <span class="cap"
+                  >Presentes, flores e a magia do Natal num só lugar.</span
                 >
               </div>
-              <div class="media g-plant">
-                <img
-                  class="photo"
-                  src="assets/noel-1.jpeg"
-                  style="object-position: 30% 40%"
-                  alt="papai noel com lamparina"
-                  loading="lazy"
-                  onerror="this.remove()"
-                /><span class="cap"
-                  >Do encanto do Papai Noel dançarino à diversão da gangorra
-                  natalina, cada detalhe traz alegria, movimento e a magia do
-                  Natal para sua decoração!</span
-                >
-              </div>
-              <div class="media g-plant">
-                <img
-                  class="photo"
-                  src="assets/arvores-natal-1.jpeg"
-                  style="object-position: 50% 35%"
-                  alt="2 arvores de natal decoradas"
-                  loading="lazy"
-                  onerror="this.remove()"
-                /><span class="cap"
-                  >Cada árvore, um encanto único! Transformamos seus sonhos em
-                  uma decoração exclusiva, repleta de elegância, sofisticação e
-                  toda a magia do Natal.</span
-                >
-              </div>
-              <div class="media g-plant">
-                <img
-                  class="photo"
-                  src="assets/c-4.jpeg"
-                  style="object-position: 50% 25%"
-                  alt="Casinha Mágica, casinha de brinquedo colorida"
-                  loading="lazy"
-                  onerror="this.remove()"
-                /><span class="cap">Brinquedos que encantam</span>
-              </div>
-              <button class="car-btn prev" aria-label="Foto anterior">‹</button
-              ><button class="car-btn next" aria-label="Próxima foto">›</button>
+              <button
+                class="car-mute"
+                type="button"
+                aria-label="Ativar som"
+                aria-pressed="false"
+              >
+                🔇
+              </button>
+              <button class="car-btn prev" aria-label="Vídeo anterior">‹</button
+              ><button class="car-btn next" aria-label="Próximo vídeo">›</button>
               <div class="car-dots"></div>
             </div>
           </div>
@@ -448,35 +414,12 @@
                 aria-label="Fotos de Decoração e arranjos de flores"
               >
                 <!-- Arranjos de flores -->
-
-                <div class="media g-flower">
-                  <img
+                <div class="media g-flower on">
+                  <span class="emo">💐</span
+                  ><img
                     class="photo"
-                    src="assets/orquidea_amarela.jpeg"
-                    style="object-position: 50% 40%"
-                    alt="foto orquidea amarela"
-                    loading="lazy"
-                    onerror="this.remove()"
-                  />
-                </div>
-
-                <div class="media g-flower">
-                  <img
-                    class="photo"
-                    src="assets/orquidea_amarela1.jpeg"
-                    style="object-position: 50% 40%"
-                    alt="foto orquidea amarela escura"
-                    loading="lazy"
-                    onerror="this.remove()"
-                  />
-                </div>
-
-                <div class="media g-flower">
-                  <img
-                    class="photo"
-                    src="assets/orquidea_azul.jpeg"
-                    style="object-position: 50% 40%"
-                    alt="foto orquidia azul"
+                    src="assets/aranjo-1.jpeg"
+                    alt="Decoração e arranjos de flores"
                     loading="lazy"
                     onerror="this.remove()"
                   />
@@ -484,44 +427,101 @@
                 <div class="media g-flower">
                   <img
                     class="photo"
-                    src="assets/orquidea_branca.jpeg"
+                    src="assets/aranjo-2.jpeg"
                     style="object-position: 50% 40%"
-                    alt="foto orquidea branca"
+                    alt="Árvore decorativa de flores rosas em vaso rústico"
                     loading="lazy"
                     onerror="this.remove()"
                   />
                 </div>
-
                 <div class="media g-flower">
                   <img
                     class="photo"
-                    src="/assets/orquidea_vermelha.jpeg"
+                    src="assets/aranjo-3.jpeg"
                     style="object-position: 50% 40%"
-                    alt="orquidea vermelha"
+                    alt="Arranjo com rosa branca"
                     loading="lazy"
                     onerror="this.remove()"
                   />
                 </div>
-
                 <div class="media g-flower">
                   <img
                     class="photo"
-                    src="/assets/rosas_rosa.jpeg"
+                    src="assets/aranjo-4.jpeg"
                     style="object-position: 50% 40%"
-                    alt="foto rosas cor de rosa"
+                    alt="Arranjo com rosas rosa"
                     loading="lazy"
                     onerror="this.remove()"
                   />
                 </div>
-                
+                <div class="media g-flower">
+                  <img
+                    class="photo"
+                    src="assets/aranjo-5.jpeg"
+                    style="object-position: 50% 40%"
+                    alt="Arranjo com rosas brancas e base de vidro"
+                    loading="lazy"
+                    onerror="this.remove()"
+                  />
+                </div>
+                <div class="media g-flower">
+                  <img
+                    class="photo"
+                    src="assets/aranjo-6.jpeg"
+                    style="object-position: 50% 40%"
+                    alt="Arranjo com rosas brancas e douradas"
+                    loading="lazy"
+                    onerror="this.remove()"
+                  />
+                </div>
+                <div class="media g-flower">
+                  <img
+                    class="photo"
+                    src="assets/mini-vasos-ambar.jpeg"
+                    style="object-position: 50% 40%"
+                    alt="2 mini vasos de decoração cor ambar"
+                    loading="lazy"
+                    onerror="this.remove()"
+                  />
+                </div>
+                <div class="media g-flower">
+                  <img
+                    class="photo"
+                    src="assets/vaso-flor-vermelha.jpeg"
+                    style="object-position: 50% 40%"
+                    alt="vaso com flor vermelha"
+                    loading="lazy"
+                    onerror="this.remove()"
+                  />
+                </div>
+                <div class="media g-flower">
+                  <img
+                    class="photo"
+                    src="assets/vaso-preto.jpeg"
+                    style="object-position: 50% 40%"
+                    alt="vaso de cor preta"
+                    loading="lazy"
+                    onerror="this.remove()"
+                  />
+                </div>
+                <div class="media g-flower">
+                  <img
+                    class="photo"
+                    src="assets/vasos-verdes.jpeg"
+                    style="object-position: 50% 40%"
+                    alt="2 vasos de cor verde"
+                    loading="lazy"
+                    onerror="this.remove()"
+                  />
+                </div>
 
                 <!-- Peças de decoração (mesmo carrossel das flores) -->
-                 <div class="media g-flower">
+                <div class="media g-flower">
                   <img
                     class="photo"
-                    src="assets/jarro_1.jpeg"
+                    src="assets/variedades-1.jpeg"
                     style="object-position: 50% 40%"
-                    alt="foto jarro de vidro"
+                    alt="Xícaras de vidro com detalhe dourado"
                     loading="lazy"
                     onerror="this.remove()"
                   />
@@ -529,9 +529,9 @@
                 <div class="media g-flower">
                   <img
                     class="photo"
-                    src="assets/jarro_2.jpeg"
+                    src="assets/variedades-2.jpeg"
                     style="object-position: 50% 40%"
-                    alt="foto jarro de vidro"
+                    alt="Xícara branca com detalhe amarelo"
                     loading="lazy"
                     onerror="this.remove()"
                   />
@@ -539,15 +539,113 @@
                 <div class="media g-flower">
                   <img
                     class="photo"
-                    src="assets/jarro_3.jpeg"
+                    src="assets/variedades-3.jpeg"
                     style="object-position: 50% 40%"
-                    alt="foto jarro de vidro"
+                    alt="Arranjo com rosas brancas e douradas"
                     loading="lazy"
                     onerror="this.remove()"
                   />
                 </div>
-                
-
+                <div class="media g-flower">
+                  <img
+                    class="photo"
+                    src="assets/variedades-4.jpeg"
+                    style="object-position: 50% 40%"
+                    alt="Quadro Leão"
+                    loading="lazy"
+                    onerror="this.remove()"
+                  />
+                </div>
+                <div class="media g-flower">
+                  <img
+                    class="photo"
+                    src="assets/variedades-5.jpeg"
+                    style="object-position: 50% 40%"
+                    alt="Mesa posta branco com vermelho"
+                    loading="lazy"
+                    onerror="this.remove()"
+                  />
+                </div>
+                <div class="media g-flower">
+                  <img
+                    class="photo"
+                    src="assets/variedades-6.jpeg"
+                    style="object-position: 50% 40%"
+                    alt="Decoração de pavão"
+                    loading="lazy"
+                    onerror="this.remove()"
+                  />
+                </div>
+                <div class="media g-flower">
+                  <img
+                    class="photo"
+                    src="assets/variedades-7.jpeg"
+                    style="object-position: 50% 40%"
+                    alt="Decoração afro"
+                    loading="lazy"
+                    onerror="this.remove()"
+                  />
+                </div>
+                <div class="media g-flower">
+                  <img
+                    class="photo"
+                    src="assets/variedades-8.jpeg"
+                    style="object-position: 50% 40%"
+                    alt="Decoração de gatos"
+                    loading="lazy"
+                    onerror="this.remove()"
+                  />
+                </div>
+                <div class="media g-flower">
+                  <img
+                    class="photo"
+                    src="assets/variedades-10.jpeg"
+                    style="object-position: 50% 40%"
+                    alt="Decoração de incensário"
+                    loading="lazy"
+                    onerror="this.remove()"
+                  />
+                </div>
+                <div class="media g-flower">
+                  <img
+                    class="photo"
+                    src="assets/variedades-11.jpeg"
+                    style="object-position: 50% 40%"
+                    alt="Decoração de incensário"
+                    loading="lazy"
+                    onerror="this.remove()"
+                  />
+                </div>
+                <div class="media g-flower">
+                  <img
+                    class="photo"
+                    src="assets/variedades-12.jpeg"
+                    style="object-position: 50% 40%"
+                    alt="Decoração de quebra-cabeça"
+                    loading="lazy"
+                    onerror="this.remove()"
+                  />
+                </div>
+                <div class="media g-flower">
+                  <img
+                    class="photo"
+                    src="assets/quadro-plantas.jpeg"
+                    style="object-position: 50% 40%"
+                    alt="Decoração quadro de plantas"
+                    loading="lazy"
+                    onerror="this.remove()"
+                  />
+                </div>
+                <div class="media g-flower">
+                  <img
+                    class="photo"
+                    src="assets/quadro-rosto.jpeg"
+                    style="object-position: 50% 40%"
+                    alt="Decoração quadro com rosto"
+                    loading="lazy"
+                    onerror="this.remove()"
+                  />
+                </div>
                 <button class="car-btn prev" aria-label="Foto anterior">
                   ‹</button
                 ><button class="car-btn next" aria-label="Próxima foto">

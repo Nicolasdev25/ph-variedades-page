@@ -6,7 +6,7 @@
 //  4 · WhatsApp ............ ícone e botões que abrem o seletor de loja
 //  5 · Menu e rodapé ....... menu do celular e ano do copyright
 //  6 · Animação ao rolar ... efeito "reveal"
-//  7 · Carrossel ........... fotos do topo
+//  7 · Carrossel ........... vídeos do topo e fotos dos cards
 //  8 · Bola de neve ........ segurar e soltar (só no Natal)
 //  9 · Seletor de loja ..... janela "Com qual loja você quer falar?"
 // 10 · Localização ......... abas das lojas e mapa
@@ -146,37 +146,77 @@ const io = new IntersectionObserver(
 document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
 // ============================================================
-// 7 · CARROSSEIS DE FOTOS (topo e cards de produtos: troca sozinho, setas, bolinhas e deslizar)
+// 7 · CARROSSEIS (vídeos do topo e fotos dos cards de produtos)
 // ============================================================
-// Todo elemento com a classe "carousel" vira um carrossel: cada foto é um bloco ".media".
-// Para adicionar uma foto a um carrossel, copie um bloco ".media" no index.html.
+// Todo elemento com a classe "carousel" vira um carrossel: cada slide é um bloco ".media".
+// Nos vídeos do topo, o próximo slide entra assim que o vídeo atual termina.
 function iniciarCarrossel(c, intervalo, atraso) {
   const s = [...c.querySelectorAll(".media")],
     d = c.querySelector(".car-dots");
   if (s.length < 2) {
     c.classList.add("single");
     return;
-  } // com 1 foto só, esconde setas e bolinhas
+  } // com 1 item só, esconde setas e bolinhas
+  const temVideo = c.querySelector("video") !== null;
+  const muteBtn = c.querySelector(".car-mute");
+  let mudo = true;
   let i = 0,
     t;
-  s.forEach((_, n) => {
+
+  if (temVideo && muteBtn) {
+    muteBtn.addEventListener("click", () => {
+      mudo = !mudo;
+      c.querySelectorAll("video").forEach((v) => {
+        v.muted = mudo;
+      });
+      muteBtn.textContent = mudo ? "🔇" : "🔊";
+      muteBtn.setAttribute("aria-label", mudo ? "Ativar som" : "Desativar som");
+      muteBtn.setAttribute("aria-pressed", String(!mudo));
+      const ativo = s[i].querySelector("video");
+      if (ativo && !mudo && ativo.paused) {
+        ativo.play().catch(() => {});
+      }
+    });
+  }
+
+  s.forEach((slide, n) => {
     const b = document.createElement("button");
-    b.setAttribute("aria-label", "Foto " + (n + 1));
+    b.setAttribute("aria-label", (temVideo ? "Vídeo " : "Foto ") + (n + 1));
     b.onclick = () => {
       go(n);
       play();
     };
     d.appendChild(b);
+
+    const v = slide.querySelector("video");
+    if (v) {
+      v.addEventListener("ended", () => {
+        if (n === i) go(i + 1);
+      });
+    }
   });
   const dots = [...d.children];
   function go(n) {
     i = (n + s.length) % s.length;
-    s.forEach((e, k) => e.classList.toggle("on", k === i));
+    s.forEach((e, k) => {
+      const ativo = k === i;
+      e.classList.toggle("on", ativo);
+      const v = e.querySelector("video");
+      if (v) {
+        v.muted = mudo;
+        if (ativo) {
+          v.currentTime = 0;
+          v.play().catch(() => {});
+        } else {
+          v.pause();
+        }
+      }
+    });
     dots.forEach((e, k) => e.classList.toggle("on", k === i));
   }
   function play() {
     clearInterval(t);
-    if (!matchMedia("(prefers-reduced-motion:reduce)").matches)
+    if (!temVideo && !matchMedia("(prefers-reduced-motion:reduce)").matches)
       t = setInterval(() => go(i + 1), intervalo);
   }
   c.querySelector(".prev").onclick = () => {
@@ -187,8 +227,10 @@ function iniciarCarrossel(c, intervalo, atraso) {
     go(i + 1);
     play();
   };
-  c.addEventListener("mouseenter", () => clearInterval(t));
-  c.addEventListener("mouseleave", play);
+  if (!temVideo) {
+    c.addEventListener("mouseenter", () => clearInterval(t));
+    c.addEventListener("mouseleave", play);
+  }
   let x = null;
   c.addEventListener(
     "touchstart",
