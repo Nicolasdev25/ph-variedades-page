@@ -15,7 +15,7 @@
 // ============================================================
 // 1 · CONFIGURAÇÃO (o que você mais vai editar)
 // ============================================================
-const THEME = "auto"; // "auto" | "natal" | "padrao"
+const THEME = "padrao"; // "auto" | "natal" | "padrao"
 const NATAL_PERIODO = { inicio: "2026-10-01", fim: "2026-12-26" };
 const NASC_URL = "https://instagram.com/nascfrontstudio";
 
